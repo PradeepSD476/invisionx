@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# InvisionX · Sovereign Opus
 
-## Getting Started
+Website for InvisionX, the academia–industry conclave at IIT Patna.
 
-First, run the development server:
+Built with Next.js 16 (App Router), Tailwind CSS 4, GSAP ScrollTrigger and Lenis smooth scroll.
+
+## Run locally
+
+Requires Node.js 20 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # first time only
+npm run dev      # http://localhost:3000, reloads on save
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start        # http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Editing content
 
-## Learn More
+All text, names, links and image paths live in **`src/data/site.ts`**. Search for `PLACEHOLDER`.
 
-To learn more about Next.js, take a look at the following resources:
+- **Images:** put files in `public/images/` and set `image: { src: "/images/your-file.jpg", alt: "..." }`.
+  Any image without a `src` shows a labelled dark placeholder block.
+- **Front-page video:** put the file in `public/videos/` (MP4, H.264, no audio, ideally under 10 MB) and set
+  `heroVideo: "/videos/your-file.mp4"` in `event`. It plays muted on loop behind the ENTER screen, with
+  `heroImage` shown while it loads.
+- **Logos:** the X mark (`XMark` in `src/components/ui.tsx`) and the IITP crest (`HostCrest` in
+  `src/components/Header.tsx`) are temporary drawings. Replace them with the official SVGs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Page structure (`src/app/page.tsx`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Section | Component |
+|---|---|
+| ENTER splash | `Splash.tsx` |
+| Pinned header box + menu panel | `Header.tsx` |
+| Bottom chapter indicator | `ChapterBar.tsx` |
+| Intro paragraph + statement | `Intro.tsx` |
+| Chapter I (Theme), Chapter II (Panels): arch reveal + horizontal story | `Chapter.tsx` |
+| "Meet the panel" / closing headline | `SplitHeadline.tsx` |
+| Speaker grid + detail popup | `Panelists.tsx` |
+| Key numbers | `Stats.tsx` |
+| Chapter III (Team, committees) | `Team.tsx` |
+| Merch | `Merch.tsx` |
+| Gallery + media wall | `Gallery.tsx` |
+| Contact + footer | `Footer.tsx` |
 
-## Deploy on Vercel
+Colours and fonts are defined in `src/app/globals.css` (`@theme`).
+On phones and with "reduce motion" switched on, pinned and horizontal scroll effects are turned off and sections stack vertically.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to GitHub and import the repo on [Vercel](https://vercel.com) (no settings needed), or run
+`npm run build && npm start` on any Node server.

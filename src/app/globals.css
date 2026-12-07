@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-parchment: #f0e3cf;
+  --color-gold: #c3a677;
+  --color-charcoal: #58595b;
+  --color-ink: #3a3a3a;
+  --color-dark: #0b090a;
+  --color-mist: #a7a0a1;
+
+  --font-display: var(--font-bebas), "Arial Narrow", sans-serif;
+  --font-serif: var(--font-garamond), "Times New Roman", serif;
+  --font-script: var(--font-pinyon), cursive;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  background: var(--color-parchment);
+  color: var(--color-charcoal);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Never scroll sideways: wide tracks, pins and 100vw blocks can poke out by a few px.
+   "clip" (unlike "hidden") keeps sticky and pinned elements working. */
+html,
+body {
+  overflow-x: clip;
+}
+
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-dark);
+}
+
+/* Widely-spaced serif capitals used for the wordmark and chapter titles. */
+.wordmark {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em; /* optically re-centre tracked text */
+}
+
+/* Faint marble veining over flat colour. public/textures/marble.png is a seamless 900px tile
+   pre-rendered from an SVG turbulence filter (live SVG filters tiled with visible seams in Chrome). */
+.marble,
+.marble-dark {
+  background-image: url("/textures/marble.png");
+  background-size: 900px 900px;
+}
+.marble {
+  background-color: var(--color-parchment);
+}
+.marble-dark {
+  background-color: var(--color-charcoal);
+}
+
+/* Stand-in for photos that haven't been supplied yet. */
+.placeholder-photo {
+  background:
+    radial-gradient(120% 80% at 30% 20%, rgb(195 166 119 / 0.45), transparent 60%),
+    linear-gradient(160deg, #6b5a44 0%, #3a3a3a 55%, #1c1917 100%);
+}
+
+/* Centre arch starts as an arch; GSAP opens it on desktop. */
+.arch-center {
+  clip-path: inset(30% 10% 4% 10% round 40vw 40vw 0vw 0vw);
+}
+@media (min-width: 768px) {
+  .arch-center {
+    clip-path: inset(30% 38% 4% 38% round 12vw 12vw 0vw 0vw);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Chapter pill colours per section tone. */
+.chapter-pill {
+  background: var(--color-charcoal);
+  color: var(--color-parchment);
+}
+[data-tone="dark"] .chapter-pill {
+  background: var(--color-gold);
+  color: var(--color-charcoal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# unused source video (compressed copy is public/videos/campus-drone.mp4)
+/public/videos/Campus Drone Glide.mp4
