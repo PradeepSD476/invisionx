@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.github
+.vercel
+.env*
+*.md
+Dockerfile
+.dockerignore
+public/videos/Campus Drone Glide.mp4
