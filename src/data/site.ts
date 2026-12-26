@@ -17,6 +17,9 @@ export const event = {
   date: "23–24 January 2027",
   // Front-page video of the institute. Put the file in public/videos/ and set e.g. "/videos/iitp.mp4".
   // Until then (and while the video loads) heroImage is shown.
+  // ENTER-page background: opening shot of campusLife.mp4, slowed ~10x, looped forward/back (16s).
+  splashVideo: "/videos/campus-life-hero.mp4" as string | undefined,
+  splashVideoPoster: "/images/campus-life-poster.jpg",
   heroVideo: "/videos/campus-drone.mp4" as string | undefined,
   heroVideoPoster: "/images/campus-poster.jpg", // first frame of the video, shown while it loads
   heroImage: { src: "/images/edition-1/hero-graded.jpg", alt: "Panellists on the InvisionX stage at IIT Patna" } as Img,

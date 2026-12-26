@@ -46,26 +46,41 @@ export default function Splash() {
       ref={root}
       className="fixed inset-0 z-[60] overflow-hidden bg-dark text-parchment [clip-path:inset(0%_0%_0%_0%)]"
     >
-      {/* Warm spotlight glow fading to black (the original typographic look, no photo) */}
-      <div className="placeholder-photo absolute inset-0" />
-      <div className="absolute inset-0 bg-gradient-to-b from-dark/55 via-dark/65 to-dark/90" />
+      {/* Slow campus drone glide, darkened so the lettering stays crisp (warm glow if no video is set) */}
+      {event.splashVideo ? (
+        <video
+          className="absolute inset-0 h-full w-full object-cover"
+          src={event.splashVideo}
+          poster={event.splashVideoPoster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden
+        />
+      ) : (
+        <div className="placeholder-photo absolute inset-0" />
+      )}
+      <div className="absolute inset-0 bg-dark/60" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgb(11_9_10/0.55)_100%)]" />
 
-      <div className="relative flex h-full flex-col items-center justify-center px-6 pb-[6vh] text-center">
-        <XMark data-splash-in className="mb-4 h-12 w-12 text-gold sm:mb-6 sm:h-16 sm:w-16" />
+      <div className="relative flex h-full flex-col items-center justify-center px-6 pb-[6vh] text-center [text-shadow:0_2px_20px_rgb(11_9_10/0.7)]">
+        <XMark data-splash-in className="mb-5 h-20 w-20 text-gold sm:mb-8 sm:h-28 sm:w-28" />
         <h1 data-splash-in className="wordmark text-[10vw] leading-none text-gold sm:text-[9vw] lg:text-[7.5vw]">
           {event.name}
         </h1>
         <p data-splash-in className="mt-2 font-script text-4xl text-parchment sm:text-6xl">
           {event.tagline}
         </p>
-        <p data-splash-in className="mt-6 font-display text-sm tracking-[0.4em] text-parchment/70 uppercase">
+        <p data-splash-in className="mt-6 font-display text-sm tracking-[0.4em] text-parchment/90 uppercase">
           {event.venue} · {event.date}
         </p>
 
         <button
           data-splash-in
           onClick={onEnter}
-          className="group absolute bottom-[8vh] flex items-center gap-10 overflow-hidden border-y border-parchment px-12 py-5 font-display text-xl tracking-[0.35em] uppercase transition-colors duration-500 hover:border-gold hover:text-dark focus-visible:border-gold focus-visible:text-dark focus-visible:outline-none"
+          className="group absolute bottom-[8vh] flex items-center gap-10 overflow-hidden border-y border-parchment px-12 py-5 font-display text-xl tracking-[0.35em] uppercase [text-shadow:none] transition-colors duration-500 hover:border-gold hover:text-dark focus-visible:border-gold focus-visible:text-dark focus-visible:outline-none"
         >
           {/* Gold fill that opens from the centre on hover */}
           <span
