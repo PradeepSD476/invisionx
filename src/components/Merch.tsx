@@ -6,7 +6,7 @@ export default function Merch() {
   return (
     <section id="merch" className="marble-dark bg-charcoal px-[10px] pt-32 pb-24 text-parchment">
       <h2 className="text-center font-display text-[16vw] leading-[0.9] uppercase md:text-[9vw]">The Collection</h2>
-      <p className="mt-4 text-center font-serif text-lg italic opacity-80">Official Sovereign Opus merchandise</p>
+      <p className="mt-4 text-center font-serif text-lg italic opacity-80">Official InvisionX merchandise</p>
 
       <div className="mt-16 grid gap-3 md:grid-cols-2">
         {merch.map((m) => (

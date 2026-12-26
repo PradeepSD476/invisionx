@@ -90,7 +90,7 @@ export default function ChapterBar() {
         >
           <XMark className="h-12 w-12 text-gold sm:h-14 sm:w-14" />
           <p className="wordmark mt-4 text-4xl leading-none text-gold sm:text-6xl">{event.name}</p>
-          <p className="mt-3 font-script text-3xl sm:text-4xl">{event.edition}</p>
+          <p className="mt-3 font-script text-3xl sm:text-4xl">{event.tagline}</p>
         </div>
 
         <nav>

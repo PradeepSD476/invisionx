@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Script from "next/script";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { gsap } from "gsap";
 import { event, gallery, media } from "@/data/site";
 import { Photo, XMark } from "./ui";
 
 /** Emblem with circular lettering — the centrepiece of the gallery. */
 function Emblem() {
-  const text = `${event.name} · ${event.edition} · `.toUpperCase();
+  const text = `${event.name} · ${event.host} · `.toUpperCase();
   return (
     <div className="relative mx-auto h-44 w-44 text-gold">
       <svg viewBox="0 0 100 100" className="absolute inset-0 animate-[spin_40s_linear_infinite]">
@@ -15,7 +17,10 @@ function Emblem() {
           <path id="emblem-ring" d="M50 50 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" />
         </defs>
         <text className="font-display" fontSize="9" letterSpacing="3.2" fill="currentColor">
-          <textPath href="#emblem-ring">{text}</textPath>
+          {/* textLength spreads the lettering evenly round the whole ring */}
+          <textPath href="#emblem-ring" textLength="249" lengthAdjust="spacing">
+            {text}
+          </textPath>
         </text>
       </svg>
       <XMark className="absolute top-1/2 left-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2" />
@@ -23,17 +28,27 @@ function Emblem() {
   );
 }
 
-/* Scattered layout slots for desktop: left / top / width (vw) and parallax speed. */
+/*
+ * Scattered layout slots for desktop: left / top / width (vw) and parallax speed.
+ * Photos stay in the left (≤ 35vw) and right (≥ 64vw) columns so the sticky emblem in the
+ * middle never passes over or between them.
+ */
 const SLOTS = [
-  { l: 12, t: 6, w: 15, s: -14 },
-  { l: 74, t: 4, w: 15, s: 10 },
-  { l: 7, t: 46, w: 15, s: 18 },
-  { l: 76, t: 44, w: 15, s: -10 },
-  { l: 31, t: 72, w: 15, s: 8 },
-  { l: 54, t: 76, w: 15, s: -16 },
-  { l: 18, t: 98, w: 13, s: 12 },
-  { l: 68, t: 100, w: 13, s: -8 },
+  { l: 8, t: 6, w: 15, s: -14 },
+  { l: 77, t: 4, w: 15, s: 10 },
+  { l: 20, t: 40, w: 14, s: 18 },
+  { l: 64, t: 38, w: 15, s: -10 },
+  { l: 5, t: 70, w: 15, s: 8 },
+  { l: 80, t: 74, w: 14, s: -16 },
+  { l: 22, t: 100, w: 13, s: 12 },
+  { l: 66, t: 104, w: 13, s: -8 },
 ];
+
+declare global {
+  interface Window {
+    instgrm?: { Embeds: { process: () => void } };
+  }
+}
 
 export default function Gallery() {
   const root = useRef<HTMLElement>(null);
@@ -55,6 +70,24 @@ export default function Gallery() {
       });
     }, root);
     return () => mm.revert();
+  }, []);
+
+  // Instagram embeds grow once they load; re-measure the scroll triggers below them when they do.
+  const mediaGrid = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    window.instgrm?.Embeds.process();
+    const grid = mediaGrid.current;
+    if (!grid) return;
+    let t: ReturnType<typeof setTimeout>;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(t);
+      t = setTimeout(() => ScrollTrigger.refresh(), 300);
+    });
+    ro.observe(grid);
+    return () => {
+      clearTimeout(t);
+      ro.disconnect();
+    };
   }, []);
 
   return (
@@ -96,21 +129,33 @@ export default function Gallery() {
             Media · Media
           </p>
           <h2 className="wordmark relative text-center text-3xl md:text-4xl">In the Media</h2>
-          <div className="relative mt-16 grid gap-10 sm:grid-cols-2 md:grid-cols-3">
-            {media.map((m, i) => (
-              <a
-                key={i}
-                href={m.href}
-                className={`group block ${["", "md:mt-40", "md:mt-12", "md:-mt-10", "md:mt-24"][i % 5]}`}
-              >
-                <div className="aspect-[4/5] overflow-hidden">
-                  <Photo img={m.image} className="transition-transform duration-[1.2s] group-hover:scale-105" />
+          <div ref={mediaGrid} className="relative mx-auto mt-16 grid max-w-6xl items-start gap-10 md:grid-cols-3">
+            {media.map((url, i) => (
+              <div key={url} className={`flex flex-col items-center ${["", "md:mt-24", "md:mt-10"][i % 3]}`}>
+                <div className="w-full border border-gold bg-parchment p-1">
+                  <blockquote
+                    className="instagram-media"
+                    data-instgrm-permalink={`${url}?utm_source=ig_embed`}
+                    data-instgrm-version="14"
+                    style={{ margin: 0, minWidth: 0, width: "100%", maxWidth: "100%", border: 0, background: "#fff" }}
+                  >
+                    <a href={url} target="_blank" rel="noopener noreferrer" className="block p-6 text-center font-display tracking-[0.2em] text-charcoal uppercase">
+                      View this post on Instagram
+                    </a>
+                  </blockquote>
                 </div>
-                <p className="mt-4 font-display tracking-[0.25em] text-gold uppercase">{m.outlet}</p>
-                <p className="font-serif text-lg leading-snug">{m.headline}</p>
-              </a>
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 font-display tracking-[0.25em] text-gold uppercase transition-colors hover:text-parchment"
+                >
+                  View on Instagram ↗
+                </a>
+              </div>
             ))}
           </div>
+          <Script src="https://www.instagram.com/embed.js" strategy="lazyOnload" onLoad={() => window.instgrm?.Embeds.process()} />
         </div>
       </div>
     </section>

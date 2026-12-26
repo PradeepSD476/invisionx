@@ -11,7 +11,7 @@ import Team from "@/components/Team";
 import Merch from "@/components/Merch";
 import Gallery from "@/components/Gallery";
 import Footer from "@/components/Footer";
-import { chapters, closing } from "@/data/site";
+import { chapters, closing, showPanels } from "@/data/site";
 
 export default function Home() {
   return (
@@ -22,19 +22,24 @@ export default function Home() {
       <main id="top">
         <Intro />
         <Chapter data={chapters[0]} />
-        <Chapter data={chapters[1]} />
-        <SplitHeadline
-          id="panel"
-          top="Meet"
-          bottom="the panel"
-          sideLeft="Industry voices"
-          sideRight="Sovereign Opus"
-          images={[
-            { src: "/images/edition-1/panel-a.jpg", alt: "Panel discussion at InvisionX 2026" },
-            { src: "/images/edition-1/felicitation-2.jpg", alt: "Speaker felicitation" },
-          ]}
-        />
-        <Panelists />
+        {/* Panels and speakers stay hidden until announced: see showPanels in src/data/site.ts */}
+        {showPanels && (
+          <>
+            <Chapter data={chapters[1]} />
+            <SplitHeadline
+              id="panel"
+              top="Meet"
+              bottom="the panel"
+              sideLeft="Industry voices"
+              sideRight="IIT Patna"
+              images={[
+                { src: "/images/edition-1/panel-a.jpg", alt: "Panel discussion at InvisionX 2026" },
+                { src: "/images/edition-1/felicitation-2.jpg", alt: "Speaker felicitation" },
+              ]}
+            />
+            <Panelists />
+          </>
+        )}
         <Stats />
         <Team />
         <Merch />

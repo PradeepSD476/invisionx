@@ -28,7 +28,7 @@ export default function Intro() {
       });
       tl.to("[data-scroll-hint]", { opacity: 0, duration: 0.08 }, 0)
         .to("[data-media]", { scale: 1.18, duration: 1 }, 0)
-        .fromTo("[data-word]", { opacity: 0.25 }, { opacity: 1, stagger: 0.5 / 40, duration: 0.05 }, 0.04)
+        .fromTo("[data-word]", { opacity: 0.6 }, { opacity: 1, stagger: 0.5 / 40, duration: 0.05 }, 0.04)
         // 2. shrink into a card
         .fromTo(
           "[data-frame]",
@@ -104,12 +104,12 @@ export default function Intro() {
                 <Photo img={{ src: "/images/edition-1/intro.jpg", alt: "The InvisionX auditorium" }} />
               )}
             </div>
-            <div className="absolute inset-0 bg-dark/65" />
+            <div className="absolute inset-0 bg-dark/70" />
             <div data-shade className="absolute inset-0 bg-dark opacity-0" />
           </div>
 
           <div className="relative flex h-full items-center justify-center px-6">
-            <div data-manifesto className="max-w-2xl text-center">
+            <div data-manifesto className="max-w-2xl text-center [text-shadow:0_2px_18px_rgb(11_9_10/0.9)]">
               <p className="wordmark mb-6 text-sm text-gold">{event.name}</p>
               <p className="font-serif text-2xl leading-snug sm:text-[2.25rem]">
                 {event.manifesto.split(" ").map((w, i) => (

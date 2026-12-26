@@ -7,7 +7,7 @@ const garamond = EB_Garamond({ variable: "--font-garamond", subsets: ["latin"] }
 const pinyon = Pinyon_Script({ variable: "--font-pinyon", weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "InvisionX · Sovereign Opus",
+  title: "InvisionX · IIT Patna",
   description: "InvisionX, the academia–industry conclave at IIT Patna.",
 };
 

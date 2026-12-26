@@ -9,10 +9,12 @@ export type Img = { src?: string; alt: string };
 
 export const event = {
   name: "InvisionX",
-  edition: "Sovereign Opus",
+  // The edition theme is not announced yet. When it is revealed, show it again (it was "Sovereign Opus").
+  theme: "To be revealed",
   tagline: "Where Academia Meets Industry",
   host: "IIT Patna",
-  date: "Date TBA", // PLACEHOLDER
+  venue: "Auditorium, IIT Patna",
+  date: "23–24 January 2027",
   // Front-page video of the institute. Put the file in public/videos/ and set e.g. "/videos/iitp.mp4".
   // Until then (and while the video loads) heroImage is shown.
   heroVideo: "/videos/campus-drone.mp4" as string | undefined,
@@ -23,11 +25,21 @@ export const event = {
   statement: ["Where academia", "meets industry."],
 };
 
+/**
+ * Panels and speakers are hidden until they are announced.
+ * Set to true to bring back Chapter II (the three panels), "Meet the panel" and the speaker grid.
+ */
+export const showPanels = false;
+
 export const nav = [
   { label: "About", href: "#intro" },
   { label: "Theme", href: "#chapter-1" },
-  { label: "Panels", href: "#chapter-2" },
-  { label: "Speakers", href: "#panel" },
+  ...(showPanels
+    ? [
+        { label: "Panels", href: "#chapter-2" },
+        { label: "Speakers", href: "#panel" },
+      ]
+    : []),
   { label: "Team", href: "#chapter-3" },
   { label: "Merch", href: "#merch" },
   { label: "Gallery", href: "#gallery" },
@@ -62,9 +74,9 @@ export const chapters: Chapter[] = [
   {
     id: "chapter-1",
     numeral: "I",
-    title: "Sovereign Opus",
+    title: "To Be Revealed",
     sideLabel: "The Theme",
-    watermark: "Opus",
+    watermark: "Theme",
     tone: "light",
     arches: [
       { src: "/images/edition-1/lamp.jpg", alt: "Lamp lighting at the opening ceremony" },
@@ -75,18 +87,8 @@ export const chapters: Chapter[] = [
     ],
     stories: [
       {
-        title: "Sovereign",
-        body: "Sovereign stands for authority, vision and leadership: the will to set the direction rather than follow it.",
-        image: { src: "/images/edition-1/felicitation-1.jpg", alt: "Speaker felicitation" },
-      },
-      {
-        title: "Opus",
-        body: "Opus is a masterpiece, the finest work one can create. Together, Sovereign Opus is work so impactful that it defines the future itself.",
-        image: { src: "/images/edition-1/lamp-2.jpg", alt: "Opening ceremony" },
-      },
-      {
         title: "Architects of tomorrow",
-        body: "The journey from participant in an industry to architect of tomorrow. InvisionX 2.0 brings together leaders, innovators and changemakers who are building legacies, setting new benchmarks and shaping the future through their ideas and actions.",
+        body: "The journey from participant in an industry to architect of tomorrow. InvisionX brings together leaders, innovators and changemakers who are building legacies, setting new benchmarks and shaping the future through their ideas and actions.",
         image: { src: "/images/edition-1/speakers-outdoor.jpg", alt: "Speakers and team at IIT Patna" },
       },
     ],
@@ -115,14 +117,14 @@ export const chapters: Chapter[] = [
       },
       {
         title: "Panel Discussion II",
-        meta: ["Time TBA", "Venue TBA"],
+        meta: ["Time TBA", "Auditorium, IIT Patna"],
         body: "PLACEHOLDER: topic, companies and format of the second panel.",
         image: { src: "/images/edition-1/panel-b.jpg", alt: "Panel discussion" },
         badge: "Speaker",
       },
       {
         title: "Panel Discussion III",
-        meta: ["Time TBA", "Venue TBA"],
+        meta: ["Time TBA", "Auditorium, IIT Patna"],
         body: "PLACEHOLDER: topic, companies and format of the third panel.",
         image: { src: "/images/edition-1/panel-c.jpg", alt: "Panel discussion" },
         badge: "Speaker",
@@ -139,10 +141,10 @@ export const team: { coordinators: Person[]; committees: { name: string; members
   coordinators: [member("Yash Modi", "Overall Co-ordinator"), member("Himanshu Daya", "Overall Co-ordinator")],
   // PLACEHOLDER committees and members
   committees: [
-    { name: "Events", members: [member("Member Name", "Head"), member("Member Name", "Head"), member("Member Name", "Coordinator")] },
-    { name: "Creatives & Design", members: [member("Member Name", "Head"), member("Member Name", "Coordinator"), member("Member Name", "Coordinator")] },
-    { name: "Sponsorship", members: [member("Member Name", "Head"), member("Member Name", "Coordinator"), member("Member Name", "Coordinator")] },
-    { name: "Public Relations", members: [member("Member Name", "Head"), member("Member Name", "Coordinator")] },
+    { name: "Revenue Operations", members: [member("Member Name", "Head"), member("Member Name", "Head"), member("Member Name", "Coordinator")] },
+    { name: "Industrial Outreach & Guest Experience", members: [member("Member Name", "Head"), member("Member Name", "Coordinator"), member("Member Name", "Coordinator")] },
+    { name: "Creative Studio", members: [member("Member Name", "Head"), member("Member Name", "Coordinator"), member("Member Name", "Coordinator")] },
+    { name: "Marketing & Event Management", members: [member("Member Name", "Head"), member("Member Name", "Coordinator")] },
   ],
 };
 
@@ -169,16 +171,16 @@ export const panelists: Panelist[] = [
 
 /* ── Merch ────────────────────────────────────────────── */
 export const merch = [
-  { name: "InvisionX Tee", subtitle: "Sovereign Opus edition", image: { alt: "InvisionX t-shirt" } as Img, href: "#" }, // PLACEHOLDER
-  { name: "InvisionX Hoodie", subtitle: "Sovereign Opus edition", image: { alt: "InvisionX hoodie" } as Img, href: "#" },
+  { name: "InvisionX Tee", subtitle: "Official edition", image: { alt: "InvisionX t-shirt" } as Img, href: "#" }, // PLACEHOLDER
+  { name: "InvisionX Hoodie", subtitle: "Official edition", image: { alt: "InvisionX hoodie" } as Img, href: "#" },
 ];
 
-/* ── Key numbers (PLACEHOLDER figures) ───────────────── */
+/* ── Key numbers ──────────────────────────────────────── */
 export const stats = [
-  { value: 12, suffix: "+", label: "Industry speakers" },
+  { value: 18, suffix: "", label: "Industry speakers" },
+  { value: 18, suffix: "", label: "Companies" },
+  { value: 4000, suffix: "+", label: "Attendees" },
   { value: 3, suffix: "", label: "Panel discussions" },
-  { value: 800, suffix: "+", label: "Attendees" },
-  { value: 20, suffix: "+", label: "Companies" },
 ];
 
 /* ── Gallery & media ──────────────────────────────────── */
@@ -194,12 +196,11 @@ export const gallery: Img[] = [
   ["speakers-outdoor-2", "Speakers and team at IIT Patna"],
 ].map(([n, alt]) => ({ src: `/images/edition-1/${n}.jpg`, alt }));
 
+// Recent Instagram posts, shown as official Instagram embeds. Add or remove post links here.
 export const media = [
-  { outlet: "Outlet name", headline: "PLACEHOLDER headline about InvisionX", href: "#", image: { alt: "Press coverage 1" } as Img },
-  { outlet: "Instagram", headline: "PLACEHOLDER post caption", href: "#", image: { alt: "Social post 1" } as Img },
-  { outlet: "LinkedIn", headline: "PLACEHOLDER post caption", href: "#", image: { alt: "Social post 2" } as Img },
-  { outlet: "Outlet name", headline: "PLACEHOLDER headline about InvisionX", href: "#", image: { alt: "Press coverage 2" } as Img },
-  { outlet: "Instagram", headline: "PLACEHOLDER post caption", href: "#", image: { alt: "Social post 3" } as Img },
+  "https://www.instagram.com/p/Db3jWGLoC8U/",
+  "https://www.instagram.com/p/Dgh2Lszh2VH/",
+  "https://www.instagram.com/p/DhVNKX7Grhr/",
 ];
 
 /* ── Closing + contact ───────────────────────────────── */
@@ -211,19 +212,25 @@ export const closing = {
   image: { src: "/images/edition-1/closing.jpg", alt: "Team and attendees on stage" } as Img,
 };
 
-export const contacts = [
+export const contacts: {
+  title: string;
+  blurb: string;
+  email: string;
+  phone?: string; // hidden when empty
+  socials: { instagram: string; linkedin: string; email: string };
+}[] = [
   {
     title: "General",
     blurb: "Questions about the conclave, registration or the venue.",
-    email: "invisionx@example.com", // PLACEHOLDER
-    phone: "+91 00000 00000",
-    socials: { instagram: "#", linkedin: "#", email: "mailto:invisionx@example.com" },
+    email: "invisionx@iitp.ac.in",
+    phone: "", // PLACEHOLDER: Himanshu's number, e.g. "+91 98765 43210"
+    socials: { instagram: "https://www.instagram.com/invisionx.iitp/", linkedin: "#", email: "mailto:invisionx@iitp.ac.in" },
   },
   {
     title: "Sponsorships",
     blurb: "Partner with InvisionX and meet the next generation of talent.",
-    email: "sponsor.invisionx@example.com", // PLACEHOLDER
-    phone: "+91 00000 00000",
-    socials: { instagram: "#", linkedin: "#", email: "mailto:sponsor.invisionx@example.com" },
+    email: "sponsorship.invisionx@iitp.ac.in",
+    phone: "+91 63520 20828",
+    socials: { instagram: "https://www.instagram.com/invisionx.iitp/", linkedin: "#", email: "mailto:sponsorship.invisionx@iitp.ac.in" },
   },
 ];

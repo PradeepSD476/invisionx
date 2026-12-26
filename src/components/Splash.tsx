@@ -56,10 +56,10 @@ export default function Splash() {
           {event.name}
         </h1>
         <p data-splash-in className="mt-2 font-script text-4xl text-parchment sm:text-6xl">
-          {event.edition}
+          {event.tagline}
         </p>
         <p data-splash-in className="mt-6 font-display text-sm tracking-[0.4em] text-parchment/70 uppercase">
-          {event.host} · {event.date}
+          {event.venue} · {event.date}
         </p>
 
         <button

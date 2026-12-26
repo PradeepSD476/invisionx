@@ -41,10 +41,14 @@ export default function Footer() {
             <a href={`mailto:${c.email}`} className="mt-6 font-display text-lg tracking-[0.25em] uppercase hover:text-gold">
               {c.email}
             </a>
-            <span className="my-2 text-gold">◆</span>
-            <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="font-display text-lg tracking-[0.25em] hover:text-gold">
-              {c.phone}
-            </a>
+            {c.phone && (
+              <>
+                <span className="my-2 text-gold">◆</span>
+                <a href={`tel:${c.phone.replace(/\s/g, "")}`} className="font-display text-lg tracking-[0.25em] hover:text-gold">
+                  {c.phone}
+                </a>
+              </>
+            )}
             <div className="mt-8 flex gap-10">
               {(Object.keys(c.socials) as (keyof typeof ICONS)[]).map((k) => (
                 <a key={k} href={c.socials[k]} aria-label={`${c.title} ${k}`} className="transition-colors hover:text-gold">
@@ -63,7 +67,7 @@ export default function Footer() {
           <div className="mt-10 flex items-center justify-center gap-4 text-parchment/50">
             <Ornament className="h-4 w-4" />
             <p className="font-serif text-sm">
-              {event.host} · {event.edition}
+              {event.host} · {event.tagline}
             </p>
             <Ornament className="h-4 w-4" />
           </div>
